@@ -1,3 +1,4 @@
+
 import { motion } from "motion/react";
 import {
   SiHtml5,
@@ -12,10 +13,18 @@ import {
   SiVite,
   SiMysql,
   SiPostman,
-  SiVercel,
+  SiRedux,
+  SiRedis,
+  SiDocker,
+  SiLangchain,
+  SiLanggraph,
   SiFirebase,
+  SiVercel,
+  SiRender,
 } from "react-icons/si";
-import { FaCss3Alt, FaNpm } from "react-icons/fa";
+import { FaCss3Alt, FaJava, FaCode } from "react-icons/fa";
+import { BsOpenai } from "react-icons/bs";
+import { VscVscode } from "react-icons/vsc";
 
 const containerVariants = {
   hidden: {
@@ -47,42 +56,65 @@ const itemVariants = {
 const skills = [
   {
     title: "Frontend",
-    description: "Building responsive and interactive interfaces.",
+    description: "Building responsive and interactive user interfaces.",
     items: [
       { name: "HTML5", icon: SiHtml5 },
       { name: "CSS3", icon: FaCss3Alt },
       { name: "JavaScript", icon: SiJavascript },
-      { name: "React", icon: SiReact },
+      { name: "React.js", icon: SiReact },
       { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Redux Toolkit", icon: SiRedux },
+      { name: "Vite", icon: SiVite },
     ],
   },
   {
     title: "Backend",
-    description: "Creating APIs and server-side applications.",
+    description: "Developing server-side applications and RESTful APIs.",
     items: [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
+      { name: "REST APIs", icon: FaCode },
+      { name: "Microservices", icon: FaCode },
+      { name: "JWT Authentication", icon: FaCode },
     ],
   },
   {
     title: "Database",
-    description: "Working with data and database-driven applications.",
+    description: "Managing application data and caching systems.",
     items: [
       { name: "MongoDB", icon: SiMongodb },
+      { name: "Redis", icon: SiRedis },
       { name: "SQL", icon: SiMysql },
       { name: "Firebase", icon: SiFirebase },
     ],
   },
   {
-    title: "Tools",
-    description: "Tools I use throughout the development workflow.",
+    title: "AI & Tools",
+    description: "Building AI-powered workflows and managing development.",
     items: [
+      { name: "LangChain", icon: SiLangchain },
+      { name: "LangGraph", icon: SiLanggraph },
+      { name: "Groq API", icon: BsOpenai },
+      { name: "Docker", icon: SiDocker },
       { name: "Git", icon: SiGit },
       { name: "GitHub", icon: SiGithub },
-      { name: "Vite", icon: SiVite },
       { name: "Postman", icon: SiPostman },
-      { name: "NPM", icon: FaNpm },
-      { name: "Vercel", icon: SiVercel },
+      { name: "VS Code", icon: VscVscode },
+      { name  : "Vercel" , icon : SiVercel},
+      { name  : "Render" , icon : SiRender},
+
+    ],
+  },
+  {
+    title: "Programming & Core CS",
+    description: "Programming fundamentals and computer science concepts.",
+    items: [
+      { name: "Java", icon: FaJava },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "DSA", icon: FaCode },
+      { name: "OOP", icon: FaCode },
+      { name: "DBMS", icon: SiMysql },
+      { name: "Operating Systems", icon: FaCode },
     ],
   },
 ];
@@ -97,10 +129,8 @@ const Skills = () => {
       <div className="pointer-events-none absolute -right-40 top-20 h-80 w-80 rounded-full bg-violet-600/10 blur-[120px]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 sm:py-24 lg:px-8 lg:py-28">
-        {/* =========================
-            SECTION HEADER
-        ========================== */}
 
+        {/* SECTION HEADER */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -114,8 +144,8 @@ const Skills = () => {
           >
             <span className="h-2 w-2 rounded-full bg-violet-400" />
 
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500 sm:text-sm">
-              Skills
+            <span className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-500">
+              Skills & Technologies
             </span>
 
             <span className="h-2 w-2 rounded-full bg-violet-400" />
@@ -123,28 +153,25 @@ const Skills = () => {
 
           <motion.h2
             variants={itemVariants}
-            className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]"
+            className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-[36px]"
           >
-            Technologies I use
+            Technologies I work with
             <br />
             <span className="bg-linear-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
-              to build for the web.
+              across the full stack.
             </span>
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="mx-auto mt-5 max-w-xl text-base leading-7 text-zinc-500 sm:text-[17px]"
+            className="mx-auto mt-5 max-w-xl text-sm leading-7 text-zinc-500 sm:text-base"
           >
-            A practical toolkit focused on building responsive interfaces,
-            scalable applications and clean user experiences.
+            My technical toolkit spans frontend development, backend
+            engineering, databases, AI integration and problem solving.
           </motion.p>
         </motion.div>
 
-        {/* =========================
-            SKILL GROUPS
-        ========================== */}
-
+        {/* SKILL GROUPS */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -152,7 +179,7 @@ const Skills = () => {
           viewport={{ once: true, amount: 0.1 }}
           className="grid gap-4 sm:grid-cols-2"
         >
-          {skills.map((skill) => (
+          {skills.map((skill, index) => (
             <motion.div
               key={skill.title}
               variants={itemVariants}
@@ -163,17 +190,17 @@ const Skills = () => {
               {/* Card Header */}
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-white">
+                  <h3 className="text-base font-semibold text-white">
                     {skill.title}
                   </h3>
 
-                  <p className="mt-2 max-w-sm text-sm leading-6 text-zinc-500">
+                  <p className="mt-2 max-w-sm text-xs leading-6 text-zinc-500">
                     {skill.description}
                   </p>
                 </div>
 
                 <span className="text-xs text-zinc-700">
-                  0{skills.indexOf(skill) + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
@@ -196,7 +223,7 @@ const Skills = () => {
                         className="text-zinc-400 transition-colors duration-200 group-hover:text-violet-400"
                       />
 
-                      <span className="text-xs font-medium text-zinc-400">
+                      <span className="text-[11px] font-medium text-zinc-400">
                         {item.name}
                       </span>
                     </motion.div>

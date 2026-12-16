@@ -6,7 +6,30 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
+
 const projects = [
+  {
+    title: "FresherAI",
+    subtitle: "AI-Powered Career Preparation Platform",
+    description:
+      "An AI-powered career preparation platform featuring mock interviews, resume analysis, personalized career roadmaps, and intelligent feedback to help students prepare for interviews.",
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "LangChain",
+      "LangGraph",
+      "Groq API",
+      "Docker",
+    ],
+    featured: true,
+    status: "Featured Project",
+    liveUrl: "https://fresher-ai-rosy.vercel.app",
+    githubUrl: "https://github.com/Komal80064/FresherAI",
+    preview: "fresherai",
+  },
   {
     title: "TaskFlow",
     subtitle: "Full-Stack Task Management",
@@ -19,37 +42,30 @@ const projects = [
       "Express.js",
       "MongoDB",
     ],
-    featured: true,
-    status: "Featured Project",
+    featured: false,
+    status: "Full-Stack Project",
     liveUrl: "https://taskflow-three-ashen-23.vercel.app/",
     githubUrl: "https://github.com/Komal80064/Taskflow",
     preview: "taskflow",
-  },
-  {
-    title: "Portfolio Website",
-    subtitle: "Personal Developer Portfolio",
-    description:
-      "A responsive portfolio built to showcase my skills, projects, and frontend development journey.",
-    technologies: ["React", "Tailwind CSS", "Motion"],
-    featured: false,
-    status: "Personal Project",
-    liveUrl: "https://komal-portfolio-xi.vercel.app",
-    githubUrl: "https://github.com/Komal80064/Komal-Portfolio",
-    preview: "portfolio",
   },
   {
     title: "Weather App",
     subtitle: "Weather Information Application",
     description:
       "A responsive weather application using an external API to display real-time weather information.",
-    technologies: ["React", "JavaScript", "API Integration"],
+    technologies: [
+      "React",
+      "JavaScript",
+      "API Integration",
+    ],
     featured: false,
     status: "API Project",
-    liveUrl: "https://weather-app-gamma-ten-28.vercel.app/",
+    liveUrl: "https://weatherly-three-henna.vercel.app",
     githubUrl: "https://github.com/Komal80064/Weather-App.git",
     preview: "weather",
   },
 ];
+
 
 const containerVariants = {
   hidden: {},
@@ -76,6 +92,67 @@ const itemVariants = {
 };
 
 const ProjectPreview = ({ type }) => {
+  if (type === "fresherai") {
+    return (
+      <div className="relative flex min-h-52.5 items-center justify-center overflow-hidden bg-zinc-950 p-5">
+        <div className="absolute inset-0 bg-linear-to-br from-violet-600/20 via-transparent to-fuchsia-600/10" />
+
+        <div className="relative w-[88%] overflow-hidden rounded-xl border border-zinc-800 bg-black shadow-2xl">
+          <div className="flex h-8 items-center justify-between border-b border-zinc-800 px-3">
+            <div className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
+              <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
+              <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
+            </div>
+
+            <span className="text-[9px] font-medium text-violet-400">
+              FresherAI
+            </span>
+          </div>
+
+          <div className="grid grid-cols-[70px_1fr]">
+            <div className="border-r border-zinc-800 p-2.5">
+              <div className="mb-4 h-1.5 w-9 rounded bg-violet-400/70" />
+
+              <div className="space-y-3">
+                <div className="h-1.5 w-10 rounded bg-zinc-800" />
+                <div className="h-1.5 w-8 rounded bg-zinc-800" />
+                <div className="h-1.5 w-11 rounded bg-zinc-800" />
+                <div className="h-1.5 w-9 rounded bg-zinc-800" />
+              </div>
+            </div>
+
+            <div className="p-3">
+              <div className="mb-1 h-2 w-20 rounded bg-zinc-600" />
+              <div className="mb-4 h-1.5 w-28 rounded bg-zinc-800" />
+
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-md border border-violet-500/20 bg-violet-500/5 p-2">
+                  <div className="h-1.5 w-10 rounded bg-violet-400/60" />
+                  <div className="mt-3 h-3 w-7 rounded bg-zinc-700" />
+                </div>
+
+                <div className="rounded-md border border-zinc-800 bg-zinc-950 p-2">
+                  <div className="h-1.5 w-10 rounded bg-zinc-600" />
+                  <div className="mt-3 h-3 w-7 rounded bg-zinc-700" />
+                </div>
+              </div>
+
+              <div className="mt-2 rounded-md border border-zinc-800 bg-zinc-950 p-2">
+                <div className="mb-2 h-1.5 w-16 rounded bg-zinc-700" />
+                <div className="flex gap-1.5">
+                  <div className="h-1.5 w-1/3 rounded bg-violet-400/60" />
+                  <div className="h-1.5 w-1/4 rounded bg-zinc-800" />
+                  <div className="h-1.5 w-1/5 rounded bg-zinc-800" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (type === "taskflow") {
     return (
       <div className="relative h-full min-h-52.5 overflow-hidden bg-zinc-950">
@@ -111,30 +188,6 @@ const ProjectPreview = ({ type }) => {
               <div className="mt-2 h-16 rounded-md border border-zinc-800 bg-zinc-950" />
             </div>
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "portfolio") {
-    return (
-      <div className="relative flex min-h-52.5 items-center justify-center overflow-hidden bg-zinc-950">
-        <div className="absolute h-40 w-40 rounded-full bg-violet-600/15 blur-[70px]" />
-
-        <div className="relative text-center">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-600">
-            Developer
-          </p>
-
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
-            Komal<span className="text-violet-400">.dev</span>
-          </h3>
-
-          <div className="mx-auto mt-4 h-px w-20 bg-linear-to-r from-transparent via-violet-400 to-transparent" />
-
-          <p className="mt-3 text-xs text-zinc-500">
-            Frontend Developer
-          </p>
         </div>
       </div>
     );
@@ -179,7 +232,6 @@ const Projects = () => {
       <div className="pointer-events-none absolute -left-40 top-32 h-72 w-72 rounded-full bg-violet-600/10 blur-[110px]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-16 sm:px-8 sm:py-20 lg:px-8 lg:py-24">
-
         {/* Heading */}
         <motion.div
           variants={containerVariants}

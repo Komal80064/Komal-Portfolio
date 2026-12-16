@@ -167,9 +167,7 @@ const Hero = () => {
           variants={itemVariants}
           className="mt-5 max-w-2xl text-base leading-7 text-zinc-400 sm:text-[17px]"
         >
-          I build modern, responsive and user-focused web applications using
-          React, JavaScript and modern web technologies. I enjoy turning ideas
-          into clean and engaging digital experiences.
+         Building scalable web applications with modern frontend technologies and powerful backend solutions.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -198,8 +196,8 @@ const Hero = () => {
 
           {/* Download Resume */}
           <motion.a
-            href="/Komal_Web_Developer_Resume.pdf"
-            download="Komal_Web_Developer_Resume.pdf"
+            href="/Komal_Panwar_Resume.pdf"
+            download="Komal_Panwar_Resume.pdf"
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2 }}

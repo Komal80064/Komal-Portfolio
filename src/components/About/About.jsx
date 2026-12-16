@@ -1,5 +1,6 @@
+
 import { motion } from "motion/react";
-import { Code2, Sparkles, Rocket } from "lucide-react";
+import { Code2, Sparkles, Database } from "lucide-react";
 import profileImage from "../../assets/profile.jpeg";
 
 const containerVariants = {
@@ -44,9 +45,7 @@ const About = () => {
           viewport={{ once: true, amount: 0.15 }}
           className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20"
         >
-          {/* =========================
-              LEFT — ONLY IMAGE
-          ========================== */}
+          {/* LEFT — IMAGE */}
           <motion.div
             variants={itemVariants}
             className="flex justify-center lg:justify-start"
@@ -56,10 +55,8 @@ const About = () => {
               transition={{ duration: 0.3 }}
               className="relative"
             >
-              {/* Image Glow */}
               <div className="absolute inset-8 rounded-full bg-violet-600/20 blur-[80px]" />
 
-              {/* Image */}
               <div className="relative h-72 w-72 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl sm:h-80 sm:w-80 lg:h-88 lg:w-88">
                 <img
                   src={profileImage}
@@ -70,14 +67,11 @@ const About = () => {
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/40 to-transparent" />
               </div>
 
-              {/* Decorative Border */}
               <div className="absolute -bottom-2 -right-2 h-20 w-20 rounded-2xl border border-violet-500/30" />
             </motion.div>
           </motion.div>
 
-          {/* =========================
-              RIGHT — ALL TEXT
-          ========================== */}
+          {/* RIGHT — TEXT */}
           <motion.div
             variants={containerVariants}
             className="max-w-2xl"
@@ -102,7 +96,7 @@ const About = () => {
               Building clean,
               <br />
               <span className="bg-linear-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
-                meaningful experiences.
+                scalable digital experiences.
               </span>
             </motion.h2>
 
@@ -115,17 +109,19 @@ const About = () => {
               <span className="font-medium text-zinc-200">
                 Komal Panwar
               </span>
-              , a BTech IT student and frontend-focused developer passionate
-              about creating modern and responsive web experiences.
+              , a Full Stack Developer and BTech IT student passionate about
+              building modern web applications, from intuitive user interfaces
+              to reliable backend systems.
             </motion.p>
 
             <motion.p
               variants={itemVariants}
-              className="mt-4 max-w-xl text-base leading-7 text-zinc-500 sm:text-[17px]"
+              className="mt-4 max-w-xl text-base leading-7 text-zinc-500 sm:text-[15px]"
             >
-              I enjoy working with React and JavaScript to turn ideas into
-              clean, intuitive interfaces while continuously improving my
-              development skills.
+              I work with React.js, Node.js, Express.js, and MongoDB to develop
+              full-stack applications. I've also explored AI integration,
+              microservices, and authentication while building projects like
+              FresherAI and TaskFlow.
             </motion.p>
 
             {/* Highlights */}
@@ -133,30 +129,24 @@ const About = () => {
               variants={itemVariants}
               className="mt-7 flex flex-wrap gap-3"
             >
-              {/* Clean Code */}
               <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5">
                 <Code2 size={16} className="text-violet-400" />
-
                 <span className="text-xs text-zinc-400">
                   Clean Code
                 </span>
               </div>
 
-              {/* UI Focused */}
               <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5">
-                <Sparkles size={16} className="text-violet-400" />
-
+                <Database size={16} className="text-violet-400" />
                 <span className="text-xs text-zinc-400">
-                  UI Focused
+                  Backend Development
                 </span>
               </div>
 
-              {/* Always Learning */}
               <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5">
-                <Rocket size={16} className="text-violet-400" />
-
+                <Sparkles size={16} className="text-violet-400" />
                 <span className="text-xs text-zinc-400">
-                  Always Learning
+                  AI Integration
                 </span>
               </div>
             </motion.div>
@@ -168,4 +158,3 @@ const About = () => {
 };
 
 export default About;
-
